@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arrehman Associates - Buy Sell Rent</title>
+<meta name="claude:search" content="Real estate website for Arrehman Associates in Karachi, Pakistan, with property listings to buy, sell and rent. Visitors filter listings and follow the agency on Instagram. A password-protected admin dashboard lets the owner add, edit and delete listings. Resembles Zameen-style property portals.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--text:#1a1a1a;--muted:#666;--line:#ddd;--brand:#0f2027;--gold:#f5b301;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171a;--card:#1d2428;--text:#f0f0f0;--muted:#a0a8ad;--line:#333d43}}
+*{margin:0;padding:0;box-sizing:inherit;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--text)}
+header{background:var(--brand);color:#fff;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:22px;font-weight:900}.logo span{color:var(--gold)}
+.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-block}
+.hero{background:linear-gradient(135deg,#0f2027,#2c5364);color:#fff;text-align:center;padding:70px 20px}
+.hero h1{font-size:34px;margin-bottom:8px}
+.search{background:var(--card);max-width:900px;margin:-30px auto 20px;padding:15px;border-radius:12px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.15);position:relative}
+select,input,textarea{padding:11px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:120px;background:var(--card);color:var(--text);font-size:15px}
+.btn{background:var(--gold);color:#111;padding:11px 18px;border:none;border-radius:8px;font-weight:800;cursor:pointer}
+.btn.red{background:#d33;color:#fff}.btn.gray{background:var(--line);color:var(--text)}
+.grid{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.ph{height:180px;background:linear-gradient(135deg,#2c5364,#0f2027);display:flex;align-items:center;justify-content:center;font-size:56px}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.cb{padding:15px}.price{font-size:20px;font-weight:900;margin:6px 0}
+.cb p{color:var(--muted);margin-bottom:12px}
+.empty{text-align:center;padding:40px;color:var(--muted);grid-column:1/-1}
+.section{text-align:center;padding:30px 20px}
+footer{background:var(--brand);color:#fff;text-align:center;padding:20px}
+footer a{color:#aaa;font-size:13px;cursor:pointer;text-decoration:underline}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal.on{display:flex}
+.box{background:var(--card);padding:24px;border-radius:14px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.err{color:#d33;font-size:14px;min-height:18px}
+#admin{display:none;max-width:1000px;margin:auto;padding:20px}
+#admin.on{display:block}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.panel{background:var(--card);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.form .wide{grid-column:1/-1}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:var(--card);padding:14px 20px;border-radius:12px;flex:1;min-width:100px;text-align:center}
+.stat b{display:block;font-size:26px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row small{color:var(--muted);display:block}
+.row div:last-child{display:flex;gap:6px;flex-shrink:0}
+</style>
+<style>
+a[href*="netlify"] { display: none !important; }
+div[class*="netlify"], iframe[src*="netlify"] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="site">
+<header><div class="logo">ARREHMAN <span>ASSOCIATES</span></div><a class="ig" href="https://instagram.com/arrehman_associates" target="_blank" rel="noopener">📸 Instagram</a></header>
+<div class="hero"><h1>Find Your Dream Property</h1><p>Buy • Sell • Rent – DHA, Clifton, Gulshan &amp; More</p></div>
+<div class="search">
+<select id="fMode"><option value="">All</option><option value="SALE">Buy</option><option value="RENT">Rent</option></select>
+<select id="fType"><option value="">Any type</option><option>House</option><option>Plot</option><option>Flat</option><option>Commercial</option></select>
+<input id="fArea" placeholder="Area e.g. DHA Phase 6">
+<button class="btn" id="fGo">Search</button>
+</div>
+<div class="grid" id="grid"></div>
+<div class="section"><h2>Follow Us On Instagram</h2><br><a class="ig" style="border-radius:30px;padding:15px 30px" href="https://instagram.com/arrehman_associates" target="_blank" rel="noopener">📸 @arrehman_associates – Follow Now</a><p style="margin-top:12px">📍 Karachi</p></div>
+<footer>© 2026 Arrehman Associates | Buy • Sell • Rent<br><br><a id="adminLink">Admin</a></footer>
+</div>
+
+<div class="modal" id="login"><div class="box">
+<h3>Admin Login</h3>
+<input type="password" id="pw" placeholder="Password">
+<div class="err" id="err"></div>
+<button class="btn" id="loginGo">Login</button>
+<button class="btn gray" id="loginX">Cancel</button>
+</div></div>
+
+<div id="admin">
+<div class="bar"><h2>Admin Dashboard</h2><div><button class="btn gray" id="viewSite">View site</button> <button class="btn red" id="logout">Logout</button></div></div>
+<div class="stats"><div class="stat"><b id="sAll">0</b>Listings</div><div class="stat"><b id="sSale">0</b>For sale</div><div class="stat"><b id="sRent">0</b>For rent</div></div>
+<div class="panel">
+<h3 id="formTitle" style="margin-bottom:12px">Add listing</h3>
+<div class="form">
+<select id="aMode"><option value="SALE">For Sale</option><option value="RENT">For Rent</option></select>
+<select id="aType"><option>House</option><option>Plot</option><option>Flat</option><option>Commercial</option></select>
+<input id="aPrice" placeholder="Price e.g. Rs. 4.5 Crore">
+<input class="wide" id="aDesc" placeholder="Details e.g. 300 Yards House – DHA Phase 6, Karachi | 5 Bed, 6 Bath">
+<input class="wide" type="file" id="aImg" accept="image/*">
+<button class="btn" id="aSave">Add listing</button>
+<button class="btn gray" id="aCancel" style="display:none">Cancel edit</button>
+</div></div>
+<div class="panel"><h3>Manage listings</h3><div id="list"></div>
+<br><button class="btn gray" id="reset">Delete all listings</button></div>
+</div>
+
+<script>
+var PASS="kabsha123",KEY="kabsha_listings",SKEY="kabsha_admin";
+var DEF=[];
+var L=[],editId=null,img="",$=function(i){return document.getElementById(i)};
+function load(){try{var s=localStorage.getItem(KEY);L=s?JSON.parse(s):DEF.slice()}catch(e){L=DEF.slice()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){alert("Could not save (image too large?)")}}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+var ICON={House:"🏠",Plot:"🌳",Flat:"🏢",Commercial:"🏬"};
+function render(){
+var m=$("fMode").value,t=$("fType").value,a=$("fArea").value.toLowerCase();
+var r=L.filter(function(x){return(!m||x.mode===m)&&(!t||x.type===t)&&(!a||x.desc.toLowerCase().indexOf(a)>-1)});
+$("grid").innerHTML=r.length?r.map(function(x){
+var pic=x.img?'<img src="'+x.img+'" alt="">':'<div class="ph">'+(ICON[x.type]||"🏠")+'</div>';
+return '<div class="card">'+pic+'<div class="cb"><b>FOR '+(x.mode==="RENT"?"RENT":"SALE")+(x.type==="Plot"||x.type==="Commercial"?" • "+x.type.toUpperCase():"")+'</b><div class="price">'+esc(x.price)+'</div><p>'+esc(x.desc)+'</p><a class="ig" href="https://instagram.com/arrehman_associates" target="_blank" rel="noopener">View on Instagram</a></div></div>'}).join(""):'<div class="empty">No properties found.</div>'}
+function renderAdmin(){
+$("sAll").textContent=L.length;
+$("sSale").textContent=L.filter(function(x){return x.mode==="SALE"}).length;
+$("sRent").textContent=L.filter(function(x){return x.mode==="RENT"}).length;
+$("list").innerHTML=L.length?L.map(function(x){return '<div class="row"><div><b>'+esc(x.price)+'</b> <small>'+(x.mode==="RENT"?"Rent":"Sale")+' • '+x.type+'</small><small>'+esc(x.desc)+'</small></div><div><button class="btn gray" data-e="'+x.id+'">Edit</button><button class="btn red" data-d="'+x.id+'">Delete</button></div></div>'}).join(""):'<p style="color:var(--muted);padding-top:10px">No listings yet.</p>'}
+function showAdmin(on){$("admin").className=on?"on":"";$("site").style.display=on?"none":"";if(on)renderAdmin();else render()}
+function isAuth(){try{return sessionStorage.getItem(SKEY)==="1"}catch(e){return false}}
+function clearForm(){editId=null;img="";$("aPrice").value="";$("aDesc").value="";$("aImg").value="";$("formTitle").textContent="Add listing";$("aSave").textContent="Add listing";$("aCancel").style.display="none"}
+$("adminLink").onclick=function(){if(isAuth())showAdmin(true);else{$("pw").value="";$("err").textContent="";$("login").className="modal on";$("pw").focus()}};
+$("loginX").onclick=function(){$("login").className="modal"};
+function doLogin(){if($("pw").value===PASS){try{sessionStorage.setItem(SKEY,"1")}catch(e){}$("login").className="modal";showAdmin(true)}else $("err").textContent="Wrong password"}
+$("loginGo").onclick=doLogin;$("pw").onkeydown=function(e){if(e.key==="Enter")doLogin()};
+$("logout").onclick=function(){try{sessionStorage.removeItem(SKEY)}catch(e){}showAdmin(false)};
+$("viewSite").onclick=function(){showAdmin(false)};
+$("fGo").onclick=render;$("fMode").onchange=render;$("fType").onchange=render;$("fArea").oninput=render;
+$("aImg").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,700/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.75)};im.src=r.result};r.readAsDataURL(f)};
+$("aSave").onclick=function(){
+var p=$("aPrice").value.trim(),d=$("aDesc").value.trim();
+if(!p||!d){alert("Please enter price and details");return}
+var o={mode:$("aMode").value,type:$("aType").value,price:p,desc:d};
+if(editId){var x=L.filter(function(y){return y.id===editId})[0];x.mode=o.mode;x.type=o.type;x.price=p;x.desc=d;if(img)x.img=img}
+else{o.id=Date.now();if(img)o.img=img;L.unshift(o)}
+save();clearForm();renderAdmin()};
+$("aCancel").onclick=clearForm;
+$("list").onclick=function(e){
+var d=e.target.getAttribute("data-d"),ed=e.target.getAttribute("data-e");
+if(d&&confirm("Delete this listing?")){L=L.filter(function(x){return x.id!=d});save();renderAdmin()}
+if(ed){var x=L.filter(function(y){return y.id==ed})[0];editId=x.id;$("aMode").value=x.mode;$("aType").value=x.type;$("aPrice").value=x.price;$("aDesc").value=x.desc;$("formTitle").textContent="Edit listing";$("aSave").textContent="Save changes";$("aCancel").style.display="";window.scrollTo(0,0)}};
+$("reset").onclick=function(){if(confirm("Delete all listings?")){L=DEF.slice();save();renderAdmin()}};
+load();if(isAuth())showAdmin(true);else render();
+</script>
+</body>
+</html>
